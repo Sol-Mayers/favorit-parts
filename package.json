@@ -1,0 +1,14 @@
+{
+  "name": "favorit-parts-search", "version": "1.0.0", "private": true, "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "concurrently -k -n api,web npm:dev:server npm:dev:client",
+    "dev:server": "node --watch server/index.js", "dev:client": "vite --host 127.0.0.1",
+    "build": "vite build", "start": "node server/index.js", "test": "node --test"
+  },
+  "dependencies": {
+    "@reduxjs/toolkit": "^2.5.0", "bootstrap": "^5.3.3", "dotenv": "^16.4.7",
+    "express": "^4.21.2", "react": "^19.0.0", "react-dom": "^19.0.0", "react-redux": "^9.2.0"
+  },
+  "devDependencies": { "@vitejs/plugin-react": "^4.3.4", "concurrently": "^9.1.2", "vite": "^6.1.0" }
+}
