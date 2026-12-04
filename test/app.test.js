@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { normalizeBrands, normalizeOffers } from '../server/normalize.js';
 import { createService, readableError } from '../server/service.js';
 import { createApp } from '../server/app.js';
@@ -147,7 +148,10 @@ test('HTTP-интеграция: два этапа, пустой результ�
   [response] = await request('/api/offers?number=0189'); assert.equal(response.status, 400);
   [response] = await request('/api/nope'); assert.equal(response.status, 404);
   [, data] = await request('/api/status'); assert.equal(data.mode, 'demo'); assert.equal(data.key, undefined);
-  const page = await fetch(base + '/'); assert.equal(page.status, 200); assert.match(await page.text(), /id="root"/);
+  // dist не хранится в репозитории: раздачу сборки проверяем, только когда она собрана.
+  if (existsSync(new URL('../dist/index.html', import.meta.url))) {
+    const page = await fetch(base + '/'); assert.equal(page.status, 200); assert.match(await page.text(), /id="root"/);
+  }
  } finally { await new Promise(resolve => server.close(resolve)); }
 });
 test('HTTP-прокси: реальные параметры кодируются, ключ не возвращается браузеру', async () => {

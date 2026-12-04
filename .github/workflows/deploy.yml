@@ -24,9 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
       # Статическая сборка: на Pages нет Express-прокси, демо-ответы формируются в браузере (.env.pages).
+      # Сборка идёт перед тестами: один из них проверяет раздачу dist.
       - run: npm run build:pages
+      - run: npm test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
