@@ -5,6 +5,7 @@ import { createService, readableError } from '../server/service.js';
 import { createApp } from '../server/app.js';
 import { loadConfig } from '../server/config.js';
 import reducer, { numberChanged, brandSelected, fetchBrands, fetchOffers } from '../src/store/searchSlice.js';
+import { staticPayload } from '../src/api.js';
 
 const config = { mode: 'live', key: 'private-test-key', apiUrl: 'http://example.invalid/hs/hsprice/', timeoutMs: 2000 };
 const item = (extra = {}) => ({ goodsID: 'product-1', brand: 'MEYLE', number: 'A/B#&', name: 'Рычаг', count: 7, price: 99999, warehouses: [{ id: 'w1', code: 'МС2', price: 125.5, stock: 7 }], ...extra });
@@ -162,4 +163,12 @@ test('HTTP-прокси: реальные параметры кодируютс�
   const text = await response.text(); assert.equal(text.includes(config.key), false);
   assert.equal(JSON.parse(text).offers[0].price, 125.5);
  } finally { await new Promise(resolve => server.close(resolve)); }
+});
+test('Статический режим Pages: ответы повторяют маршруты Express', () => {
+ assert.deepEqual(staticPayload('/api/status'), { mode: 'demo' });
+ assert.deepEqual(staticPayload('/api/brands', { number: '0189' }), { brands: ['CAFFARO', 'NGK/NTK', 'ZEN'] });
+ const { offers } = staticPayload('/api/offers', { number: '0189', brand: 'ZEN' });
+ assert.equal(offers.length, 3); assert.equal(offers.find(x => x.brand === 'ZEN').price, 367.92);
+ assert.throws(() => staticPayload('/api/brands', { number: '  ' }), /Артикул/);
+ assert.throws(() => staticPayload('/api/offers', { number: '0189' }), /Производитель/);
 });

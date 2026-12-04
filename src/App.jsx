@@ -54,7 +54,7 @@ export default function App() {
   useEffect(() => { setInStockOnly(false); }, [number, selectedBrand]);
 
   return <div className="app-shell">
-    <header className="topbar"><div className="container page-width d-flex align-items-center justify-content-between gap-3"><a className="wordmark" href="/" aria-label="Главная"><span className="logo-mark" aria-hidden="true">F</span><span>PARTS<span className="wordmark-light"> / поиск</span></span></a><span className="header-label">Подбор автозапчастей</span></div></header>
+    <header className="topbar"><div className="container page-width d-flex align-items-center justify-content-between gap-3"><a className="wordmark" href={import.meta.env.BASE_URL} aria-label="Главная"><span className="logo-mark" aria-hidden="true">F</span><span>PARTS<span className="wordmark-light"> / поиск</span></span></a><span className="header-label">Подбор автозапчастей</span></div></header>
     <main className="container page-width py-4 py-md-5">
       <div className="eyebrow">КАТАЛОГ И ПРЕДЛОЖЕНИЯ</div><h1>Найдите нужную деталь.<br /><span>Сравните предложения.</span></h1><p className="intro">Введите артикул, выберите производителя — получите доступные позиции и аналоги.</p>
       {mode === 'demo' && <div className="demo-notice"><span className="demo-dot" /> <strong>Демо-режим</strong><span>Учебные данные, не актуальные предложения. Попробуйте <button type="button" onClick={() => dispatch(numberChanged('0189'))}>0189</button> или <button type="button" onClick={() => dispatch(numberChanged('7160500039S'))}>7160500039S</button>.</span></div>}

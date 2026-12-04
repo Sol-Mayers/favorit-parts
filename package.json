@@ -4,7 +4,7 @@
   "scripts": {
     "dev": "concurrently -k -n api,web npm:dev:server npm:dev:client",
     "dev:server": "node --watch server/index.js", "dev:client": "vite --host 127.0.0.1",
-    "build": "vite build", "start": "node server/index.js", "test": "node --test"
+    "build": "vite build", "build:pages": "vite build --mode pages", "preview": "vite preview", "start": "node server/index.js", "test": "node --test"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.5.0", "bootstrap": "^5.3.3", "dotenv": "^16.4.7",
